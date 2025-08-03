@@ -1,70 +1,187 @@
-# Getting Started with Create React App
+# Login System with React Frontend and Spring Boot Backend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A complete authentication system with login, registration, and password reset functionality.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+### Frontend (React)
+- ✅ Modern, responsive UI with Tailwind CSS
+- ✅ Login form with validation
+- ✅ Registration form with validation
+- ✅ Forgot password functionality
+- ✅ JWT token management
+- ✅ Protected Home page
+- ✅ User session persistence
+- ✅ Loading states and error handling
 
-### `npm start`
+### Backend (Spring Boot)
+- ✅ RESTful API endpoints
+- ✅ JWT authentication
+- ✅ Password encryption with BCrypt
+- ✅ H2 in-memory database
+- ✅ Input validation
+- ✅ CORS configuration
+- ✅ Password reset functionality
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Project Structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+my-app/
+├── src/                    # React frontend
+│   ├── App.js             # Main app component
+│   ├── Login.js           # Login/Register component
+│   ├── Home.js            # Home page component
+│   └── index.css          # Global styles
+├── backend/               # Spring Boot backend
+│   ├── src/main/java/com/example/loginbackend/
+│   │   ├── controller/    # REST controllers
+│   │   ├── service/       # Business logic
+│   │   ├── repository/    # Data access layer
+│   │   ├── entity/        # JPA entities
+│   │   ├── dto/           # Data transfer objects
+│   │   ├── config/        # Configuration classes
+│   │   └── util/          # Utility classes
+│   └── pom.xml           # Maven dependencies
+└── README.md
+```
 
-### `npm test`
+## Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Node.js (v14 or higher)
+- Java 17 or higher
+- Maven (v3.6 or higher)
 
-### `npm run build`
+## Installation & Setup
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 1. Frontend Setup
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+# Navigate to the React app directory
+cd my-app
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Install dependencies
+npm install
 
-### `npm run eject`
+# Start the development server
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The frontend will be available at: http://localhost:3000
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 2. Backend Setup
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+# Navigate to the backend directory
+cd backend
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# Build the project
+mvn clean install
 
-## Learn More
+# Run the Spring Boot application
+mvn spring-boot:run
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The backend will be available at: http://localhost:8080
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## API Endpoints
 
-### Code Splitting
+### Authentication Endpoints
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Login user |
+| POST | `/api/auth/forgot-password` | Request password reset |
+| POST | `/api/auth/reset-password` | Reset password with token |
+| GET | `/api/auth/test` | Test endpoint |
 
-### Analyzing the Bundle Size
+### Database
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- **H2 Console**: http://localhost:8080/h2-console
+- **JDBC URL**: `jdbc:h2:mem:testdb`
+- **Username**: `sa`
+- **Password**: `password`
 
-### Making a Progressive Web App
+## Usage
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### 1. Registration
+1. Open http://localhost:3000
+2. Click "Sign up" link
+3. Fill in your details (name, email, password)
+4. Click "Sign Up"
+5. You'll be redirected to the Home page
 
-### Advanced Configuration
+### 2. Login
+1. Use your registered email and password
+2. Click "Sign In"
+3. You'll be redirected to the Home page
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### 3. Password Reset
+1. Click "Forgot your password?" on login page
+2. Enter your email address
+3. Check console logs for reset token (in production, this would be sent via email)
+4. Use the token to reset your password
 
-### Deployment
+### 4. Logout
+1. Click the "Logout" button on the Home page
+2. You'll be redirected back to the login page
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Security Features
 
-### `npm run build` fails to minify
+- **JWT Tokens**: Secure authentication tokens
+- **Password Encryption**: BCrypt hashing
+- **Input Validation**: Server-side validation
+- **CORS Protection**: Configured for localhost:3000
+- **Session Management**: Stateless JWT-based sessions
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Development
+
+### Frontend Development
+- The React app uses Tailwind CSS for styling
+- All API calls are made to `http://localhost:8080`
+- JWT tokens are stored in localStorage
+- User data persists across browser sessions
+
+### Backend Development
+- Spring Boot 3.2.0 with Java 17
+- H2 in-memory database (resets on restart)
+- JWT tokens with 24-hour expiration
+- BCrypt password encoding
+
+## Troubleshooting
+
+### Common Issues
+
+1. **CORS Errors**: Ensure backend is running on port 8080
+2. **Database Connection**: H2 console should be accessible at http://localhost:8080/h2-console
+3. **JWT Issues**: Check that the secret key is properly configured
+4. **Port Conflicts**: Make sure ports 3000 and 8080 are available
+
+### Backend Logs
+Check the Spring Boot console for detailed logs and any error messages.
+
+### Frontend Console
+Open browser developer tools to see any JavaScript errors or network issues.
+
+## Production Deployment
+
+For production deployment, consider:
+
+1. **Database**: Replace H2 with PostgreSQL, MySQL, or MongoDB
+2. **Email Service**: Implement actual email sending for password reset
+3. **Environment Variables**: Move sensitive data to environment variables
+4. **HTTPS**: Enable HTTPS for secure communication
+5. **Rate Limiting**: Add rate limiting to prevent brute force attacks
+6. **Logging**: Implement proper logging and monitoring
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+This project is open source and available under the MIT License.
